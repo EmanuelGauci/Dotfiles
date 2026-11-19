@@ -16,10 +16,13 @@ end
 
 vim.opt.rtp:prepend(lazypath)
 
+
 require("lazy").setup({
     spec = {
         {import = "conf.lazy-plugins"},
         {import = "conf.lazy-plugins.local-color-schemes"},
+        {import = "conf.lazy-plugins.lsp-and-cmp"},
+        {import = "conf.lazy-plugins.make-things-pretty"},
     },
     change_detection = {notify = false},
 })

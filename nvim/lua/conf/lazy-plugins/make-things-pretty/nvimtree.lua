@@ -22,7 +22,7 @@ return {
             },
             view = {
                 width = 30,
-                side = "left",
+                side = "right",
             },
             renderer = {
                 group_empty = true,
@@ -31,6 +31,6 @@ return {
                 dotfiles = true,
             },
         }
-        require("nvim-tree").setup {}
+        require("nvim-tree").setup(config)
     end,
 }

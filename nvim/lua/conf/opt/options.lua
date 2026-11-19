@@ -29,7 +29,7 @@ vim.opt.showmatch = true -- highlights matching brackets
 vim.opt.completeopt = "menuone,noinsert,noselect" -- completion options
 
 -- modes and menus (visual elements)
-vim.opt.cmdheight = 3
+vim.opt.cmdheight = 2
 vim.opt.showmode = true
 vim.opt.pumheight = 10
 vim.opt.pumblend = 10
