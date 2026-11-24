@@ -10,11 +10,6 @@ return {
         vim.keymap.set("n", "<leader>nf", vim.cmd.NvimTreeFindFile)
         vim.keymap.set("n", "<leader>nc", vim.cmd.NvimTreeCollapse)
 
-        vim.api.nvim_create_autocmd("TabNewEntered", {
-            callback = function()
-                require("nvim-tree.api").tree.open()
-            end,
-        })
 
         local config = {
             sort = {

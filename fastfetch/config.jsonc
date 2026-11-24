@@ -59,144 +59,100 @@
         // HARDWARE
         {
             "type": "custom",
-            "key": "╔════════╦{$5}╗\u001b[41D",
+            "key": "┌────────┬{$1}┐\u001b[41D",
             "format": "{#cyan} Hardware ",
             "keyColor": "#aaaaff",
         },
         {
             "type": "cpu",
-            "key": "║CPU     ║{$4}║{$2}",
+            "key": "│CPU     │{$4}│{$2}",
             "format": "{cores-physical} ({cores-logical}) | {freq-base} ({freq-max})",
             "keyColor": "#aaaaff"
         },
         {
             "type": "gpu",
-            "key": "║GPU     ║{$4}║{$2}",
+            "key": "│GPU     │{$4}│{$2}",
             "format": "{name}",
             "keyColor": "#aaaaff"
         },
         {
             "type": "memory",
-            "key": "║Ram     ║{$4}║{$2}",
-            "format":"{percentage-bar} {used} {total}",
+            "key": "│Ram     │{$4}│{$2}",
+            "format":"{percentage-bar} {used}",
             "percent": {"type": 3, "green": 30, "yellow": 70},
             "keyColor": "#aaaaff"
         },
         {
+            "type": "custom",
+            "key": "└────────┴{$1}┘",
+            "keyColor": "#aaaaff",
+        },
+
+
+        // HARDWARE
+        {
+            "type": "custom",
+            "key": "┌────────┬{$1}┐\u001b[41D",
+            "format": "{#cyan} Disks ",
+            "keyColor": "#aaaaff",
+        },
+        {
             "type": "disk",
-            "key": "║Disk    ║{$4}║{$2}",
+            "key": "│Disk    │{$4}│{$2}",
             "format": "{size-percentage-bar} {size-used} / {size-total}",
             "percent": {"type": 3, "green": 30, "yellow": 70},
             "keyColor": "#aaaaff"
         },
         {
             "type": "custom",
-            "key": "╚════════╩{$5}╝",
+            "key": "└────────┴{$1}┘",
             "keyColor": "#aaaaff",
         },
-
-
 
 
         // OPERATING SYSTEM
         {
             "type": "custom",
-            "key": "╔════════╦{$5}╗\u001b[41D",
+            "key": "┌────────┬{$1}┐\u001b[41D",
             "format": "{#cyan} Operating System ",
             "keyColor": "#aaaaff",
         },
         {
-            "type": "os",
-            "key": "║OS      ║{$4}║{$2}",
-            "format": "{name}",
-            "keyColor": "#aaaaff",
-        },
-        {
             "type": "kernel",
-            "key": "║Kernel  ║{$4}║{$2}",
+            "key": "│Kernel  │{$4}│{$2}",
             "keyColor": "#aaaaff",
         },
         {
             "type": "bios",
-            "key": "║Bios    ║{$4}║{$2}",
+            "key": "│Bios    │{$4}│{$2}",
             "keyColor": "#aaaaff",
         },
         {
             "type": "packages",
-            "key": "║PM      ║{$4}║{$2}",
+            "key": "│PM      │{$4}│{$2}",
+            "format": "Flatpaks: {flatpak-all} | Pacman: {pacman}",
             "keyColor": "#aaaaff",
         },
         {
             "type": "shell",
-            "key": "║Shell   ║{$4}║{$2}",
-            "keyColor": "#aaaaff",
-        },
-        {
-            "type": "custom",
-            "key": "╚════════╩{$5}╝",
-            "keyColor": "#aaaaff",
-        },
-
-
-
-        // DESKTOP ENVIRONMENT
-        {
-            "type": "custom",
-            "key": "╔════════╦{$5}╗\u001b[41D",
-            "format": "{#cyan} Desktop Environment ",
-            "keyColor": "#aaaaff",
-        },
-        {
-            "type": "de",
-            "key": "║DE      ║{$4}║{$2}",
-            "keyColor": "#aaaaff",
-        },
-        {
-            "type": "lm",
-            "key": "║LM      ║{$4}║{$2}",
-            "keyColor": "#aaaaff",
-        },
-        {
-            "type": "wm",
-            "key": "║WM      ║{$4}║{$2}",
-            "keyColor": "#aaaaff",
-        },
-        {
-            "type": "custom",
-            "key": "╚════════╩{$5}╝",
-            "keyColor": "#aaaaff",
-        },
-
-
-
-        // OTHERS
-        {
-            "type": "custom",
-            "key": "┌─────┬{$1}┐",
-            "format": "{#cyan} Time ",
+            "key": "│Shell   │{$4}│{$2}",
             "keyColor": "#aaaaff",
         },
         {
             "type": "command",
             "key": "  OS Age ",
-            "key": "│OS   │{$4}│{$2}",
+            "key": "│Age     │{$4}│{$2}",
             "text": "birth_install=$(stat -c %W /); current=$(date +%s); time_progression=$((current - birth_install)); days_difference=$((time_progression / 86400)); echo $days_difference days",
             "keyColor": "#aaaaff",
         },
         {
-            "type": "uptime",
-            "key": "│Up   │{$4}│{$2}",
-            "keyColor": "#aaaaff",
-        },
-        {
-            "type": "datetime",
-            "key": "│Date │{$4}│{$2}",
-            "keyColor": "#aaaaff",
-        },
-        {
             "type": "custom",
-            "key": "└─────┴{$1}┘",
+            "key": "└────────┴{$1}┘",
             "keyColor": "#aaaaff",
         },
+
+
+
+
     ]
 }
