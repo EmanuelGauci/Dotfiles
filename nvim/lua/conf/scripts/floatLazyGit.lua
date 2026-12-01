@@ -34,6 +34,11 @@ local function open_lazygit_popup()
         end,
     })
 
+
+    vim.keymap.set("t", "<Esc>", function()
+        vim.api.nvim_chan_send(job, "\27")
+    end, { buffer = buf, desc = "Send Escape to Yazi" })
+
     vim.cmd("startinsert")
 end
 

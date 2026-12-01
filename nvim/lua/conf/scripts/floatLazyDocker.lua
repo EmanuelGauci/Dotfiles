@@ -34,7 +34,13 @@ local function open_lazygit_popup()
         end,
     })
 
+    local chan = vim.b[buf].terminal_job_id
+    vim.keymap.set("t", "<Esc>", function()
+        vim.api.nvim_chan_send(chan, "\27")
+    end, { buffer = buf, desc = "Send Escape to lazygit" })
+
+
     vim.cmd("startinsert")
 end
 
-vim.keymap.set("n", "<leader>dp", open_lazygit_popup, { desc = "lazy docker popup" })
+vim.keymap.set("n", "<leader>d", open_lazygit_popup, { desc = "lazy docker popup" })

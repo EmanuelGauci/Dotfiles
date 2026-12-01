@@ -1,7 +1,7 @@
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
-local function open_yazi_popup()
+local function open_lazygit_popup()
     local original_win = vim.api.nvim_get_current_win()
     local buf = vim.api.nvim_create_buf(false, true)
 
@@ -17,10 +17,7 @@ local function open_yazi_popup()
         border = "rounded",
     })
 
-    local cwd = vim.fn.getcwd(0, 0)
-
-    vim.fn.termopen({ "yazi", cwd }, {
-        cwd = cwd,
+    vim.fn.termopen({ "lazygit" }, {
         on_exit = function()
             vim.schedule(function()
                 if vim.api.nvim_win_is_valid(win) then
@@ -36,7 +33,13 @@ local function open_yazi_popup()
         end,
     })
 
+    local chan = vim.b[buf].terminal_job_id
+    vim.keymap.set("t", "<Esc>", function()
+        vim.api.nvim_chan_send(chan, "\27")
+    end, { buffer = buf, desc = "Send Escape to lazygit" })
+
     vim.cmd("startinsert")
 end
 
-vim.keymap.set("n", "<leader>cd", open_yazi_popup, { desc = "Yazi popup" })
+vim.keymap.set("n", "<leader>g", open_lazygit_popup, { desc = "lazygit popup" })
+
